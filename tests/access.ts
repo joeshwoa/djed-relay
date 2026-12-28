@@ -34,7 +34,7 @@ try {
   assert.equal(guest.url(), origin + "/");
   await guest.getByText("Open private demo", { exact: false }).click();
   await guest.locator("#link").fill(origin + "/#invite=" + "a".repeat(64));
-  await guest.locator("form button").click();
+  await guest.locator("form button[type=submit]").click();
   await guest
     .locator("#error")
     .filter({ hasText: "could not" })
@@ -49,19 +49,37 @@ try {
     await reviewer.goto(origin);
     await reviewer.getByText("Open private demo", { exact: false }).click();
     await reviewer.locator("#link").fill("123456789");
+    for (const label of ["Show", "Hide"]) {
+      await reviewer.getByRole("button", { name: label + " password" }).click();
+      assert.equal(
+        await reviewer.locator("#link").getAttribute("type"),
+        label === "Show" ? "text" : "password",
+      );
+    }
     const rejected = reviewer.waitForResponse(
       (r) => r.url() === origin + "/session",
     );
-    await reviewer.locator("form button").click();
+    await reviewer.locator("form button[type=submit]").click();
     assert.equal((await rejected).status(), 403);
     await reviewer
       .locator("#link")
       .fill(readFileSync(process.env.RELAY_PASSWORD_FILE, "utf8").trim());
-    await reviewer.locator("form button").click();
+    await reviewer.locator("form button[type=submit]").click();
     await reviewer.waitForURL(origin + "/demo", { timeout: 10000 });
     await reviewer.getByText("Run scenario", { exact: true }).click();
     await reviewer.locator(".stats").getByText("APPLIED").first().waitFor();
-    console.log("Password entry and run passed");
+    await reviewer.getByRole("link", { name: "Home" }).click();
+    await reviewer.waitForURL(origin + "/");
+    await reviewer.getByText("Open private demo", { exact: false }).click();
+    await reviewer.getByText("Sign out", { exact: true }).click();
+    await reviewer.waitForURL(origin + "/");
+    assert.equal(
+      (await reviewer.request.get(origin + "/access")).status(),
+      403,
+    );
+    await reviewer.goto(origin + "/demo");
+    assert.equal(reviewer.url(), origin + "/");
+    console.log("Password visibility, run, home, resume and sign out passed");
   }
   const invited = await browser.newPage();
   invited.setDefaultTimeout(14000);

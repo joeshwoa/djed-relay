@@ -350,6 +350,7 @@ export default function Page() {
     [fault, G] = useState<string>("Normal"),
     [auto, A] = useState(false),
     [field, K] = useState<Field>("language");
+  const [hosted, setHosted] = useState(false);
   const lock = useRef(false);
   async function send(op: string, options: object = {}) {
     if (lock.current) return;
@@ -398,7 +399,13 @@ export default function Page() {
     }
   }
   useEffect(() => {
+    setHosted(location.pathname === "/demo");
+    function restore(e: PageTransitionEvent) {
+      if (e.persisted && location.pathname === "/demo") location.reload();
+    }
+    window.addEventListener("pageshow", restore);
     void send("get");
+    return () => window.removeEventListener("pageshow", restore);
   }, []);
   useEffect(() => {
     if (auto) {
@@ -492,9 +499,19 @@ export default function Page() {
   return (
     <div className="shell">
       <aside>
-        <div className="logo">
-          <Workflow size={30} />
-          Relay
+        <div className="brandbar">
+          <div className="logo">
+            <Workflow size={30} />
+            Relay
+          </div>
+          {hosted && (
+            <div className="exit-actions">
+              <a href="/">← Home</a>
+              <form method="post" action="/logout">
+                <button type="submit">Sign out</button>
+              </form>
+            </div>
+          )}
         </div>
         <span className="eyebrow">Workspace</span>
         <nav>

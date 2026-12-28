@@ -42,6 +42,13 @@ server {
   proxy_set_header X-Real-IP $remote_addr;
   location = / { root /var/www/djed-landing; try_files /index.html =404; }
   location = /favicon.ico { return 204; }
+  location = /logout {
+    if ($request_method != POST) { return 405; }
+    if ($relay_allowed = 0) { return 403; }
+    add_header Set-Cookie "relay_session=; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=0";
+    add_header Cache-Control "no-store";
+    return 303 /;
+  }
   location = /access {
     if ($relay_allowed = 0) { return 403; }
     return 204;

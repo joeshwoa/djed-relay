@@ -677,3 +677,53 @@ section {
     height: auto;
   }
 }
+.brandbar:has(.exit-actions) .logo {
+  margin-bottom: 10px;
+}
+.exit-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 24px;
+}
+.exit-actions a,
+.exit-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ecf8ee;
+  font-size: 14px;
+  font-weight: 550;
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 0 10px;
+}
+.exit-actions button {
+  border-color: #ffffff50;
+}
+.exit-actions :is(button, a):hover {
+  background: #ffffff18;
+}
+.exit-actions :is(button, a):focus-visible {
+  outline: 2px solid var(--lime);
+}
+@media (max-width: 1000px) {
+  .brandbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .brandbar:has(.exit-actions) .logo,
+  .exit-actions {
+    margin: 0;
+  }
+  .exit-actions a,
+  .exit-actions button {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+}
