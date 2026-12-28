@@ -157,3 +157,15 @@ export type RequestCRM = {
   at: number;
 };
 export type Reply = { status: string; record?: RecordState };
+
+export function viewToken(s: import("./engine.ts").State) {
+  const action = s.actions.at(-1);
+  return [
+    s.space,
+    s.revision,
+    s.record.version,
+    action?.key,
+    s.drafts.length,
+    s.events.length,
+  ].join(":");
+}

@@ -1,0 +1,20 @@
+services:
+  relay:
+    build: .
+    restart: unless-stopped
+    init: true
+    ports:
+      - "127.0.0.1:3627:3000"
+    volumes:
+      - relay-data:/app/.data
+    mem_limit: 768m
+    cpus: 1
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "-e", "Promise.all([3000,4000].map(async p=>{if(!(await fetch('http://127.0.0.1:'+p)).ok)throw Error()})).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  relay-data:

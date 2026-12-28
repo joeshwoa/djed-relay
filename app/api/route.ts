@@ -11,6 +11,7 @@ import {
   manual,
   callback,
   scenario,
+  viewToken,
   crm,
   inspect,
   risk,
@@ -116,9 +117,15 @@ const command = z.discriminatedUnion("op", [
   }),
 ]);
 let queue = Promise.resolve();
-async function run(input: unknown, workspace: string) {
+async function run(input: unknown, workspace: string, expected: string | null) {
   const cmd = command.parse(input);
   let s = db.read<State>(workspace) ?? fresh();
+  // Bind a browser decision to the exact run, action and policy it displayed.
+  if (expected && expected !== viewToken(s))
+    return Response.json(
+      { error: "This view is stale. Refresh before deciding." },
+      { status: 409 },
+    );
   const a = last(s);
   const save = (state: State) => db.write(workspace, state);
   const note = (title: string, detail: string) =>
@@ -181,6 +188,11 @@ async function run(input: unknown, workspace: string) {
       break;
     }
     case "approve":
+      if (cmd.version === undefined)
+        return Response.json(
+          { error: "Approval requires the exact draft version" },
+          { status: 400 },
+        );
       await approve(s, cmd);
       break;
     case "execute":
@@ -258,7 +270,9 @@ export async function POST(req: Request) {
   const workspace = id.safeParse(req.headers.get("x-workspace") || "local");
   if (!workspace.success) return new Response(null, { status: 400 });
   const data = await req.json().catch(() => null);
-  const work = queue.then(() => run(data, workspace.data));
+  const work = queue.then(() =>
+    run(data, workspace.data, req.headers.get("x-relay-view")),
+  );
   queue = work.then(
     () => {},
     () => {},

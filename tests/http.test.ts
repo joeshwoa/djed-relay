@@ -180,3 +180,14 @@ test("semantic notes retain approval, material edit supersedes it", async () => 
   assert.equal(a.status, "SUPERSEDED");
   assert.equal(last(s).status, "DRAFT");
 });
+test("review override added after approval needs a new decision", async () => {
+  const s = fresh();
+  s.flags.fraud = false;
+  draft(s, { language: "French" });
+  await approve(s, { reviewed: true });
+  s.flags.suspended = true;
+  s.policy.rules.suspended = "Review";
+  await execute(s);
+  assert.equal(last(s).attempts, 0);
+  assert.equal(last(s).status, "REVIEW");
+});

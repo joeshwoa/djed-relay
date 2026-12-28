@@ -79,3 +79,9 @@ npm run build
 Tests use a temporary SQLite directory and CRM port 14879. For browser checks with the app running: `npx playwright install chromium` then `npm run e2e`, or `CHROME=1 npm run e2e` with locally installed Chrome. Override BASE for another local port.
 
 This prototype assumes trusted synthetic events and one operator. It has no authentication, signed webhooks, distributed locks or durable background worker. Do not expose it to the Internet or submit real customer data. The CRM fault switch simulates delayed callbacks on virtual time and drops connections for lost receipts. The inspection panel has privileged simulator visibility even if application reads are disabled. The processing fixture deliberately stays unresolved. Manual receipt injection changes workflow evidence only. An escalated conflict remains for external investigation. SQLite run snapshots prioritize reproducibility and simplicity over throughput. Reset starts a fresh workspace state, not a secure erasure of local data.
+
+## Private server deployment
+
+The optional Docker Compose file runs both Node processes inside one container. The CRM stays on container loopback. The web listener is published only on host loopback port 3627. Run `docker compose up -d --build` behind a TLS reverse proxy with access controls. Never expose either raw service as a public endpoint. SQLite files live on the relay-data volume. The container health check probes both services. The included local build does not handle credentials. Keep any proxy secrets outside the source directory.
+
+An approval command requires the displayed revision number in version. The browser additionally sends X-Relay-View to reject a stale tab before it can modify a newer workspace snapshot. This is optimistic concurrency control within one server process, not user authentication.

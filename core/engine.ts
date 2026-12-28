@@ -83,6 +83,7 @@ export function fresh(mode: Mode = "Hybrid") {
   };
 }
 export type State = ReturnType<typeof fresh>;
+export { viewToken } from "./model.ts";
 export const last = (s: State) => s.actions.at(-1)!;
 function log(s: State, title: string, detail = "", a = last(s)) {
   s.events.push({
@@ -404,7 +405,7 @@ export async function execute(
   if (
     r.blocked ||
     r.tier > ap.risk.tier ||
-    (r.review && !ap.reviewed) ||
+    (r.review && (!ap.risk.review || !ap.reviewed)) ||
     (r.strict && !ap.risk.strict) ||
     a.hash !== ap.hash ||
     (r.strict && a.note !== ap.note)
@@ -438,7 +439,7 @@ export async function execute(
   if (!safe) log(s, "Fallback active", "Concurrent write remains possible");
   const current = (await crm(s, { op: "read" })).record;
   if (!current) return guard(s, a, "Read unavailable");
-  const replay = a.unknown && a.cap?.dedup && s.cap.dedup;
+  const replay = a.unknown && a.cap?.dedup && s.cap.dedup && safe;
   if (
     !blind &&
     !replay &&

@@ -33,6 +33,7 @@ import {
   seed,
 } from "../core/model";
 import type { Patch, Field, Policy } from "../core/model";
+import { viewToken } from "../core/model";
 import { evaluate } from "../core/risk";
 import "./style.css";
 const tabs = [
@@ -359,6 +360,9 @@ export default function Page() {
         headers: {
           "Content-Type": "application/json",
           "X-Workspace": workspace,
+          ...(s && !["get", "advance", "compare"].includes(op)
+            ? { "X-Relay-View": viewToken(s) }
+            : {}),
         },
         body: JSON.stringify({ op, ...options }),
       });
@@ -706,7 +710,12 @@ export default function Page() {
                       <button
                         className="primary"
                         disabled={s.pending || a.unknown}
-                        onClick={() => send("approve", { reviewed: true })}
+                        onClick={() =>
+                          send("approve", {
+                            reviewed: true,
+                            version: a.version,
+                          })
+                        }
                       >
                         <Check size={15} />
                         Approve

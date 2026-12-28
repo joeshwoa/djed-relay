@@ -4,7 +4,18 @@ const browser = await chromium.launch({
   channel: process.env.CHROME ? "chrome" : undefined,
 });
 try {
-  const p = await browser.newPage({ viewport: { width: 1360, height: 920 } });
+  const auth = process.env.RELAY_PASSWORD
+    ? {
+        httpCredentials: {
+          username: "joshua",
+          password: process.env.RELAY_PASSWORD,
+        },
+      }
+    : {};
+  const p = await browser.newPage({
+    ...auth,
+    viewport: { width: 1360, height: 920 },
+  });
   p.setDefaultTimeout(6000);
   p.on("pageerror", (e) => console.error(e));
   const click = (name: string) =>
@@ -38,6 +49,16 @@ try {
   await p.reload();
   await click("Approvals");
   await wait("Action v3");
+  const second = await p.context().newPage();
+  await second.goto(p.url());
+  await second.getByRole("button", { name: "Approvals", exact: true }).click();
+  await second.getByText("Action v3", { exact: true }).waitFor();
+  await p.getByLabel("shipping", { exact: true }).fill("Aswan");
+  await click("Save draft");
+  await wait("Action v4");
+  await second.getByRole("button", { name: "Approve", exact: true }).click();
+  await second.getByText(/This view is stale/).waitFor({ timeout: 8000 });
+  await second.close();
   await p.setViewportSize({ width: 390, height: 844 });
   for (const t of [
     "Simulation lab",
