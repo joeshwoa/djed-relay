@@ -3,6 +3,7 @@ import { useEffect, useState, useRef } from "react";
 import {
   Activity,
   ArrowUpRight,
+  ArrowUp,
   Check,
   Clock3,
   FlaskConical,
@@ -264,6 +265,8 @@ function Config({ s, save }: { s: State; save: (v: object) => void }) {
             </select>
             <button
               disabled={!i}
+              aria-label={"Move " + k + " up"}
+              className="move-rule"
               onClick={() => {
                 const order = [...p.order];
                 order.splice(i, 1);
@@ -271,7 +274,7 @@ function Config({ s, save }: { s: State; save: (v: object) => void }) {
                 set({ ...p, order });
               }}
             >
-              ↑
+              <ArrowUp size={16} />
             </button>
           </div>
         ))}
@@ -499,11 +502,16 @@ export default function Page() {
             return (
               <button
                 key={t}
+                aria-label={t}
+                aria-current={tab === i ? "page" : undefined}
                 className={tab === i ? "active" : ""}
                 onClick={() => T(i)}
               >
                 <Icon size={18} />
-                {t}
+                <span className="full-tab">{t}</span>
+                <span className="short-tab">
+                  {["Lab", "Approvals", "Compare", "History", "Policy"][i]}
+                </span>
               </button>
             );
           })}
