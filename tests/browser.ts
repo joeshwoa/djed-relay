@@ -42,9 +42,9 @@ try {
   await click("Save draft");
   await wait("Action v2");
   await click("Approve");
-  await wait("APPROVED");
+  await p.locator(".tag").filter({hasText:/^APPROVED$/}).waitFor();
   await click("Execute");
-  await wait("APPLIED");
+  await p.locator(".tag").filter({hasText:/^APPLIED$/}).waitFor();
   await click("Restore");
   await wait("Action v3");
   await p.reload();
