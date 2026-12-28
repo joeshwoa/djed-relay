@@ -1,0 +1,73 @@
+# Render both placeholders with independent 32-byte hex values outside Git.
+map $http_x_relay_invite $relay_valid {
+  default 0;
+  "~^__INVITE__$" 1;
+}
+map $cookie_relay_session $relay_allowed {
+  default 0;
+  "~^__SESSION__$" 1;
+}
+map $relay_valid $relay_cookie {
+  default "";
+  1 "relay_session=__SESSION__; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=86400";
+}
+limit_req_zone $binary_remote_addr zone=relay_login:1m rate=10r/m;
+limit_req_zone $binary_remote_addr zone=relay_commands:1m rate=10r/s;
+server {
+  listen 80;
+  listen [::]:80;
+  server_name srv2177286.hstgr.cloud;
+  location ^~ /.well-known/acme-challenge/ { root /var/www/djed-acme; }
+  location / { return 301 https://srv2177286.hstgr.cloud$request_uri; }
+}
+server {
+  listen 443 ssl;
+  listen [::]:443 ssl;
+  server_name srv2177286.hstgr.cloud;
+  ssl_certificate /etc/letsencrypt/live/srv2177286.hstgr.cloud/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/srv2177286.hstgr.cloud/privkey.pem;
+  add_header X-Robots-Tag "noindex, nofollow" always;
+  add_header X-Frame-Options DENY always;
+  add_header Referrer-Policy no-referrer always;
+  add_header Cache-Control "private, no-store" always;
+  add_header X-Content-Type-Options nosniff always;
+  client_max_body_size 64k;
+  limit_req_status 429;
+  proxy_set_header Cookie "";
+  proxy_set_header Authorization "";
+  proxy_set_header X-Relay-Invite "";
+  proxy_set_header Host $host;
+  proxy_set_header X-Forwarded-Proto https;
+  proxy_set_header X-Real-IP $remote_addr;
+  location = / { root /var/www/djed-landing; try_files /index.html =404; }
+  location = /favicon.ico { return 204; }
+  location = /access {
+    if ($relay_allowed = 0) { return 403; }
+    return 204;
+  }
+  location = /session {
+    limit_req zone=relay_login burst=12 nodelay;
+    try_files /nonexistent-relay-request @relay_exchange;
+  }
+  location @relay_exchange {
+    if ($request_method != POST) { return 405; }
+    add_header Set-Cookie $relay_cookie always;
+    add_header Cache-Control "no-store" always;
+    if ($relay_valid = 0) { return 403; }
+    return 204;
+  }
+  location = /demo {
+    if ($relay_allowed = 0) { return 302 /; }
+    proxy_pass http://127.0.0.1:3627/;
+  }
+  location = /api {
+    if ($relay_allowed = 0) { return 403; }
+    limit_req zone=relay_commands burst=25 nodelay;
+    proxy_pass http://127.0.0.1:3627;
+  }
+  location ^~ /_next/ {
+    if ($relay_allowed = 0) { return 403; }
+    proxy_pass http://127.0.0.1:3627;
+  }
+  location / { return 404; }
+}

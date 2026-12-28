@@ -1,19 +1,12 @@
+import { invitation, origin } from "./invite.ts";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 const browser = await chromium.launch({
   channel: process.env.CHROME ? "chrome" : undefined,
 });
 try {
-  const auth = process.env.RELAY_PASSWORD
-    ? {
-        httpCredentials: {
-          username: "joshua",
-          password: process.env.RELAY_PASSWORD,
-        },
-      }
-    : {};
+  const path = process.env.RELAY_INVITATION_FILE;
   const context = await browser.newContext({
-    ...auth,
     viewport: { width: 1360, height: 920 },
   });
   const p = await context.newPage();
@@ -22,7 +15,10 @@ try {
   const click = (name: string) =>
     p.getByRole("button", { name, exact: true }).first().click();
   const wait = (t: string) => p.getByText(t, { exact: true }).first().waitFor();
-  await p.goto(process.env.BASE || "http://127.0.0.1:3000");
+  if (path) {
+    await p.goto(invitation(path).href);
+    await p.waitForURL(origin + "/demo");
+  } else await p.goto(process.env.BASE || "http://127.0.0.1:3000");
   await click("Run scenario");
   await wait("APPLIED");
   await p.screenshot({ path: "/tmp/relay-ui.png" });
@@ -42,9 +38,15 @@ try {
   await click("Save draft");
   await wait("Action v2");
   await click("Approve");
-  await p.locator(".tag").filter({hasText:/^APPROVED$/}).waitFor();
+  await p
+    .locator(".tag")
+    .filter({ hasText: /^APPROVED$/ })
+    .waitFor();
   await click("Execute");
-  await p.locator(".tag").filter({hasText:/^APPLIED$/}).waitFor();
+  await p
+    .locator(".tag")
+    .filter({ hasText: /^APPLIED$/ })
+    .waitFor();
   await click("Restore");
   await wait("Action v3");
   await p.reload();

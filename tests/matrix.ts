@@ -1,12 +1,12 @@
+import { cookie, origin } from "./invite.ts";
 // Runs only in new workspaces. Never reset the browser's active demo.
 import { strict as assert } from "node:assert";
 import { randomUUID } from "node:crypto";
 import { profiles, scenarios } from "../core/model.ts";
 import type { State } from "../core/engine.ts";
-const base = process.env.BASE || "http://127.0.0.1:3000";
-const password = process.env.RELAY_PASSWORD;
-if (password && base !== "https://srv2177286.hstgr.cloud")
-  throw Error("Use the private deployment URL");
+const path = process.env.RELAY_INVITATION_FILE;
+const base = path ? origin : process.env.BASE || "http://127.0.0.1:3000";
+const auth = path ? await cookie(path) : null;
 const workspace = randomUUID();
 async function send(op: string, options = {}, expected = 200) {
   const res = await fetch(base + "/api", {
@@ -14,12 +14,7 @@ async function send(op: string, options = {}, expected = 200) {
     headers: {
       "Content-Type": "application/json",
       "X-Workspace": workspace,
-      ...(password
-        ? {
-            Authorization:
-              "Basic " + Buffer.from("joshua:" + password).toString("base64"),
-          }
-        : {}),
+      ...(auth ? { Cookie: auth } : {}),
     },
     body: JSON.stringify({ op, ...options }),
   });
