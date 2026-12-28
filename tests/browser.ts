@@ -1,0 +1,62 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+const browser = await chromium.launch({
+  channel: process.env.CHROME ? "chrome" : undefined,
+});
+try {
+  const p = await browser.newPage({ viewport: { width: 1360, height: 920 } });
+  p.setDefaultTimeout(6000);
+  p.on("pageerror", (e) => console.error(e));
+  const click = (name: string) =>
+    p.getByRole("button", { name, exact: true }).first().click();
+  const wait = (t: string) => p.getByText(t, { exact: true }).first().waitFor();
+  await p.goto(process.env.BASE || "http://127.0.0.1:3000");
+  await click("Run scenario");
+  await wait("APPLIED");
+  await p.screenshot({ path: "/tmp/relay-ui.png" });
+  await click("Compare policies");
+  await click("Compare");
+  await wait("Final address · Alexandria");
+  assert.deepEqual(
+    await p.locator(".pair .stats>div:nth-child(3) b").allTextContents(),
+    ["1", "2"],
+  );
+  await click("Policy manager");
+  await click("Basic");
+  await click("Save new version");
+  await wait("Settings saved · v2");
+  await click("Approvals");
+  await p.getByLabel("shipping", { exact: true }).fill("Luxor");
+  await click("Save draft");
+  await wait("Action v2");
+  await click("Approve");
+  await wait("APPROVED");
+  await click("Execute");
+  await wait("APPLIED");
+  await click("Restore");
+  await wait("Action v3");
+  await p.reload();
+  await click("Approvals");
+  await wait("Action v3");
+  await p.setViewportSize({ width: 390, height: 844 });
+  for (const t of [
+    "Simulation lab",
+    "Approvals",
+    "Compare policies",
+    "Event history",
+    "Policy manager",
+  ]) {
+    await click(t);
+    assert.ok(
+      await p.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      t,
+    );
+  }
+  console.log(
+    "Scenario, compare, policy, draft, approval, commit, restore, persistence & mobile passed",
+  );
+} finally {
+  await browser.close();
+}

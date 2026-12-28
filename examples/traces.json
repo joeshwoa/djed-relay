@@ -1,0 +1,1666 @@
+[
+  {
+    "scenario": "Lost response",
+    "mode": "Hybrid",
+    "status": "APPLIED",
+    "customer": {
+      "language": "English",
+      "preferences": "Email",
+      "name": "Nora Hassan",
+      "shipping": "Alexandria",
+      "phone": "010-0000",
+      "email": "nora@example.test",
+      "billing": "Cairo",
+      "login": "n@example.test",
+      "recovery": "010-0001",
+      "bank": "DEMO-42",
+      "identity": "ID-137"
+    },
+    "attempts": 2,
+    "writes": [
+      {
+        "key": "39b9e8bd-b3b4-4d51-a891-90ee9f1eff9f",
+        "hash": "eb8cce387bbd8b87817b47645db0fda2dc88574e3b86260559bed75d022b6514",
+        "patch": {
+          "shipping": "Alexandria"
+        },
+        "at": 0,
+        "version": 2
+      }
+    ],
+    "events": [
+      {
+        "at": 0,
+        "title": "Proposal saved",
+        "detail": "v1 · {\"shipping\":\"Alexandria\"}",
+        "key": "39b9e8bd-b3b4-4d51-a891-90ee9f1eff9f",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPROVED",
+        "detail": "Risk 25 · Highest field +25 · valid until +27600s",
+        "key": "39b9e8bd-b3b4-4d51-a891-90ee9f1eff9f",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "UNKNOWN",
+        "detail": "Write 1 · Timeout after · policy 1 → 1",
+        "key": "39b9e8bd-b3b4-4d51-a891-90ee9f1eff9f",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "Result uncertain",
+        "detail": "No receipt",
+        "key": "39b9e8bd-b3b4-4d51-a891-90ee9f1eff9f",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "Recovery scheduled",
+        "detail": "Next check +3s",
+        "key": "39b9e8bd-b3b4-4d51-a891-90ee9f1eff9f",
+        "revision": 1
+      },
+      {
+        "at": 3,
+        "title": "UNKNOWN",
+        "detail": "Write 2 · Normal · policy 1 → 1",
+        "key": "39b9e8bd-b3b4-4d51-a891-90ee9f1eff9f",
+        "revision": 1
+      },
+      {
+        "at": 3,
+        "title": "APPLIED",
+        "detail": "CRM confirmed APPLIED",
+        "key": "39b9e8bd-b3b4-4d51-a891-90ee9f1eff9f",
+        "revision": 1
+      }
+    ]
+  },
+  {
+    "scenario": "Lost response",
+    "mode": "Blind retry",
+    "status": "APPLIED",
+    "customer": {
+      "language": "English",
+      "preferences": "Email",
+      "name": "Nora Hassan",
+      "shipping": "Alexandria",
+      "phone": "010-0000",
+      "email": "nora@example.test",
+      "billing": "Cairo",
+      "login": "n@example.test",
+      "recovery": "010-0001",
+      "bank": "DEMO-42",
+      "identity": "ID-137"
+    },
+    "attempts": 2,
+    "writes": [
+      {
+        "key": "e36f2c6e-6b02-4666-b817-c33072a12ba8",
+        "hash": "eb8cce387bbd8b87817b47645db0fda2dc88574e3b86260559bed75d022b6514",
+        "patch": {
+          "shipping": "Alexandria"
+        },
+        "at": 0,
+        "version": 2
+      },
+      {
+        "key": "590a2223-cf57-420d-bc08-6e73c8da71ff",
+        "hash": "eb8cce387bbd8b87817b47645db0fda2dc88574e3b86260559bed75d022b6514",
+        "patch": {
+          "shipping": "Alexandria"
+        },
+        "at": 0,
+        "version": 3
+      }
+    ],
+    "events": [
+      {
+        "at": 0,
+        "title": "Proposal saved",
+        "detail": "v1 · {\"shipping\":\"Alexandria\"}",
+        "key": "5b13d11e-330d-4955-a484-f4516ad4550d",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPROVED",
+        "detail": "Risk 25 · Highest field +25 · valid until +27600s",
+        "key": "5b13d11e-330d-4955-a484-f4516ad4550d",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "UNKNOWN",
+        "detail": "Write 1 · Timeout after · policy 1 → 1",
+        "key": "5b13d11e-330d-4955-a484-f4516ad4550d",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "Result uncertain",
+        "detail": "No receipt",
+        "key": "5b13d11e-330d-4955-a484-f4516ad4550d",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "Recovery scheduled",
+        "detail": "Next check +3s",
+        "key": "5b13d11e-330d-4955-a484-f4516ad4550d",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "UNKNOWN",
+        "detail": "Write 2 · Normal · policy 1 → 1",
+        "key": "5b13d11e-330d-4955-a484-f4516ad4550d",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPLIED",
+        "detail": "CRM confirmed APPLIED",
+        "key": "5b13d11e-330d-4955-a484-f4516ad4550d",
+        "revision": 1
+      }
+    ]
+  },
+  {
+    "scenario": "Unrelated change",
+    "mode": "Hybrid",
+    "status": "APPLIED",
+    "customer": {
+      "language": "Arabic",
+      "preferences": "Email",
+      "name": "Nora Hassan",
+      "shipping": "Alexandria",
+      "phone": "010-0000",
+      "email": "nora@example.test",
+      "billing": "Cairo",
+      "login": "n@example.test",
+      "recovery": "010-0001",
+      "bank": "DEMO-42",
+      "identity": "ID-137"
+    },
+    "attempts": 1,
+    "writes": [
+      {
+        "key": "staff",
+        "hash": "",
+        "patch": {
+          "language": "Arabic"
+        },
+        "at": 0,
+        "version": 2
+      },
+      {
+        "key": "38a91b4b-9656-44ad-bd43-995a1e6742d0",
+        "hash": "eb8cce387bbd8b87817b47645db0fda2dc88574e3b86260559bed75d022b6514",
+        "patch": {
+          "shipping": "Alexandria"
+        },
+        "at": 0,
+        "version": 3
+      }
+    ],
+    "events": [
+      {
+        "at": 0,
+        "title": "Proposal saved",
+        "detail": "v1 · {\"shipping\":\"Alexandria\"}",
+        "key": "38a91b4b-9656-44ad-bd43-995a1e6742d0",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPROVED",
+        "detail": "Risk 25 · Highest field +25 · valid until +27600s",
+        "key": "38a91b4b-9656-44ad-bd43-995a1e6742d0",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "UNKNOWN",
+        "detail": "Write 1 · Normal · policy 1 → 1",
+        "key": "38a91b4b-9656-44ad-bd43-995a1e6742d0",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPLIED",
+        "detail": "CRM confirmed APPLIED",
+        "key": "38a91b4b-9656-44ad-bd43-995a1e6742d0",
+        "revision": 1
+      }
+    ]
+  },
+  {
+    "scenario": "Unrelated change",
+    "mode": "Strict",
+    "status": "REVIEW",
+    "customer": {
+      "language": "Arabic",
+      "preferences": "Email",
+      "name": "Nora Hassan",
+      "shipping": "Cairo",
+      "phone": "010-0000",
+      "email": "nora@example.test",
+      "billing": "Cairo",
+      "login": "n@example.test",
+      "recovery": "010-0001",
+      "bank": "DEMO-42",
+      "identity": "ID-137"
+    },
+    "attempts": 0,
+    "writes": [
+      {
+        "key": "staff",
+        "hash": "",
+        "patch": {
+          "language": "Arabic"
+        },
+        "at": 0,
+        "version": 2
+      }
+    ],
+    "events": [
+      {
+        "at": 0,
+        "title": "Proposal saved",
+        "detail": "v1 · {\"shipping\":\"Alexandria\"}",
+        "key": "6c00cc9e-efdc-4842-9eae-03e7cd0976a1",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPROVED",
+        "detail": "Risk 25 · Highest field +25 · valid until +27600s",
+        "key": "6c00cc9e-efdc-4842-9eae-03e7cd0976a1",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "REVIEW",
+        "detail": "Customer changed after approval",
+        "key": "6c00cc9e-efdc-4842-9eae-03e7cd0976a1",
+        "revision": 1
+      }
+    ]
+  },
+  {
+    "scenario": "Repeated intent",
+    "mode": "Hybrid",
+    "status": "APPLIED",
+    "customer": {
+      "language": "English",
+      "preferences": "Email",
+      "name": "Nora Hassan",
+      "shipping": "Alexandria",
+      "phone": "010-0000",
+      "email": "nora@example.test",
+      "billing": "Cairo",
+      "login": "n@example.test",
+      "recovery": "010-0001",
+      "bank": "DEMO-42",
+      "identity": "ID-137"
+    },
+    "attempts": 3,
+    "writes": [
+      {
+        "key": "fb66abf3-b6ec-4260-ada1-320e5f14780c",
+        "hash": "eb8cce387bbd8b87817b47645db0fda2dc88574e3b86260559bed75d022b6514",
+        "patch": {
+          "shipping": "Alexandria"
+        },
+        "at": 0,
+        "version": 2
+      },
+      {
+        "key": "c2078440-d634-4e62-b816-11b41f2d477f",
+        "hash": "16b26b36ee42ea3107f0a8fa8da9bea6705dd60911f442d2c151a08e605ed18f",
+        "patch": {
+          "shipping": "Cairo"
+        },
+        "at": 1,
+        "version": 3
+      },
+      {
+        "key": "7a42f32c-0eb5-4aac-a3a6-6a5d9451e1ba",
+        "hash": "eb8cce387bbd8b87817b47645db0fda2dc88574e3b86260559bed75d022b6514",
+        "patch": {
+          "shipping": "Alexandria"
+        },
+        "at": 2,
+        "version": 4
+      }
+    ],
+    "events": [
+      {
+        "at": 0,
+        "title": "Proposal saved",
+        "detail": "v1 · {\"shipping\":\"Alexandria\"}",
+        "key": "fb66abf3-b6ec-4260-ada1-320e5f14780c",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPROVED",
+        "detail": "Risk 25 · Highest field +25 · valid until +27600s",
+        "key": "fb66abf3-b6ec-4260-ada1-320e5f14780c",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "UNKNOWN",
+        "detail": "Write 1 · Normal · policy 1 → 1",
+        "key": "fb66abf3-b6ec-4260-ada1-320e5f14780c",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPLIED",
+        "detail": "CRM confirmed APPLIED",
+        "key": "fb66abf3-b6ec-4260-ada1-320e5f14780c",
+        "revision": 1
+      },
+      {
+        "at": 1,
+        "title": "Proposal saved",
+        "detail": "v2 · {\"shipping\":\"Cairo\"}",
+        "key": "c2078440-d634-4e62-b816-11b41f2d477f",
+        "revision": 1
+      },
+      {
+        "at": 1,
+        "title": "APPROVED",
+        "detail": "Risk 25 · Highest field +25 · valid until +27601s",
+        "key": "c2078440-d634-4e62-b816-11b41f2d477f",
+        "revision": 1
+      },
+      {
+        "at": 1,
+        "title": "UNKNOWN",
+        "detail": "Write 1 · Normal · policy 1 → 1",
+        "key": "c2078440-d634-4e62-b816-11b41f2d477f",
+        "revision": 1
+      },
+      {
+        "at": 1,
+        "title": "APPLIED",
+        "detail": "CRM confirmed APPLIED",
+        "key": "c2078440-d634-4e62-b816-11b41f2d477f",
+        "revision": 1
+      },
+      {
+        "at": 2,
+        "title": "Proposal saved",
+        "detail": "v3 · {\"shipping\":\"Alexandria\"}",
+        "key": "7a42f32c-0eb5-4aac-a3a6-6a5d9451e1ba",
+        "revision": 1
+      },
+      {
+        "at": 2,
+        "title": "APPROVED",
+        "detail": "Risk 25 · Highest field +25 · valid until +27602s",
+        "key": "7a42f32c-0eb5-4aac-a3a6-6a5d9451e1ba",
+        "revision": 1
+      },
+      {
+        "at": 2,
+        "title": "UNKNOWN",
+        "detail": "Write 1 · Normal · policy 1 → 1",
+        "key": "7a42f32c-0eb5-4aac-a3a6-6a5d9451e1ba",
+        "revision": 1
+      },
+      {
+        "at": 2,
+        "title": "APPLIED",
+        "detail": "CRM confirmed APPLIED",
+        "key": "7a42f32c-0eb5-4aac-a3a6-6a5d9451e1ba",
+        "revision": 1
+      }
+    ]
+  },
+  {
+    "scenario": "Repeated intent",
+    "mode": "Content only",
+    "status": "SUPPRESSED",
+    "customer": {
+      "language": "English",
+      "preferences": "Email",
+      "name": "Nora Hassan",
+      "shipping": "Cairo",
+      "phone": "010-0000",
+      "email": "nora@example.test",
+      "billing": "Cairo",
+      "login": "n@example.test",
+      "recovery": "010-0001",
+      "bank": "DEMO-42",
+      "identity": "ID-137"
+    },
+    "attempts": 2,
+    "writes": [
+      {
+        "key": "7f11b477-a16d-4ce7-b817-a0d7540b3643",
+        "hash": "eb8cce387bbd8b87817b47645db0fda2dc88574e3b86260559bed75d022b6514",
+        "patch": {
+          "shipping": "Alexandria"
+        },
+        "at": 0,
+        "version": 2
+      },
+      {
+        "key": "42fb54e3-9e34-405a-9b82-d87602a65653",
+        "hash": "16b26b36ee42ea3107f0a8fa8da9bea6705dd60911f442d2c151a08e605ed18f",
+        "patch": {
+          "shipping": "Cairo"
+        },
+        "at": 1,
+        "version": 3
+      }
+    ],
+    "events": [
+      {
+        "at": 0,
+        "title": "Proposal saved",
+        "detail": "v1 · {\"shipping\":\"Alexandria\"}",
+        "key": "7f11b477-a16d-4ce7-b817-a0d7540b3643",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPROVED",
+        "detail": "Risk 25 · Highest field +25 · valid until +27600s",
+        "key": "7f11b477-a16d-4ce7-b817-a0d7540b3643",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "UNKNOWN",
+        "detail": "Write 1 · Normal · policy 1 → 1",
+        "key": "7f11b477-a16d-4ce7-b817-a0d7540b3643",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPLIED",
+        "detail": "CRM confirmed APPLIED",
+        "key": "7f11b477-a16d-4ce7-b817-a0d7540b3643",
+        "revision": 1
+      },
+      {
+        "at": 1,
+        "title": "Proposal saved",
+        "detail": "v2 · {\"shipping\":\"Cairo\"}",
+        "key": "42fb54e3-9e34-405a-9b82-d87602a65653",
+        "revision": 1
+      },
+      {
+        "at": 1,
+        "title": "APPROVED",
+        "detail": "Risk 25 · Highest field +25 · valid until +27601s",
+        "key": "42fb54e3-9e34-405a-9b82-d87602a65653",
+        "revision": 1
+      },
+      {
+        "at": 1,
+        "title": "UNKNOWN",
+        "detail": "Write 1 · Normal · policy 1 → 1",
+        "key": "42fb54e3-9e34-405a-9b82-d87602a65653",
+        "revision": 1
+      },
+      {
+        "at": 1,
+        "title": "APPLIED",
+        "detail": "CRM confirmed APPLIED",
+        "key": "42fb54e3-9e34-405a-9b82-d87602a65653",
+        "revision": 1
+      },
+      {
+        "at": 2,
+        "title": "Proposal saved",
+        "detail": "v3 · {\"shipping\":\"Alexandria\"}",
+        "key": "3419d497-f21b-401b-9afd-231908d59683",
+        "revision": 1
+      },
+      {
+        "at": 2,
+        "title": "APPROVED",
+        "detail": "Risk 25 · Highest field +25 · valid until +27602s",
+        "key": "3419d497-f21b-401b-9afd-231908d59683",
+        "revision": 1
+      },
+      {
+        "at": 2,
+        "title": "SUPPRESSED",
+        "detail": "Content matched prior request",
+        "key": "3419d497-f21b-401b-9afd-231908d59683",
+        "revision": 1
+      }
+    ]
+  },
+  {
+    "scenario": "Duplicate webhook",
+    "mode": "Hybrid",
+    "status": "APPLIED",
+    "customer": {
+      "language": "English",
+      "preferences": "Email",
+      "name": "Nora Hassan",
+      "shipping": "Alexandria",
+      "phone": "010-0000",
+      "email": "nora@example.test",
+      "billing": "Cairo",
+      "login": "n@example.test",
+      "recovery": "010-0001",
+      "bank": "DEMO-42",
+      "identity": "ID-137"
+    },
+    "attempts": 1,
+    "writes": [
+      {
+        "key": "8dabb341-64d0-43f7-a9aa-691766cb9a8b",
+        "hash": "eb8cce387bbd8b87817b47645db0fda2dc88574e3b86260559bed75d022b6514",
+        "patch": {
+          "shipping": "Alexandria"
+        },
+        "at": 0,
+        "version": 2
+      }
+    ],
+    "events": [
+      {
+        "at": 0,
+        "title": "Proposal saved",
+        "detail": "v1 · {\"shipping\":\"Alexandria\"}",
+        "key": "8dabb341-64d0-43f7-a9aa-691766cb9a8b",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPROVED",
+        "detail": "Risk 25 · Highest field +25 · valid until +27600s",
+        "key": "8dabb341-64d0-43f7-a9aa-691766cb9a8b",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "Duplicate ignored",
+        "detail": "approval-1",
+        "key": "8dabb341-64d0-43f7-a9aa-691766cb9a8b",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "UNKNOWN",
+        "detail": "Write 1 · Normal · policy 1 → 1",
+        "key": "8dabb341-64d0-43f7-a9aa-691766cb9a8b",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPLIED",
+        "detail": "CRM confirmed APPLIED",
+        "key": "8dabb341-64d0-43f7-a9aa-691766cb9a8b",
+        "revision": 1
+      }
+    ]
+  },
+  {
+    "scenario": "Before commit",
+    "mode": "Hybrid",
+    "status": "APPLIED",
+    "customer": {
+      "language": "English",
+      "preferences": "Email",
+      "name": "Nora Hassan",
+      "shipping": "Alexandria",
+      "phone": "010-0000",
+      "email": "nora@example.test",
+      "billing": "Cairo",
+      "login": "n@example.test",
+      "recovery": "010-0001",
+      "bank": "DEMO-42",
+      "identity": "ID-137"
+    },
+    "attempts": 2,
+    "writes": [
+      {
+        "key": "1c8e7916-3365-405e-8ae2-39d2522de2d8",
+        "hash": "eb8cce387bbd8b87817b47645db0fda2dc88574e3b86260559bed75d022b6514",
+        "patch": {
+          "shipping": "Alexandria"
+        },
+        "at": 3,
+        "version": 2
+      }
+    ],
+    "events": [
+      {
+        "at": 0,
+        "title": "Proposal saved",
+        "detail": "v1 · {\"shipping\":\"Alexandria\"}",
+        "key": "1c8e7916-3365-405e-8ae2-39d2522de2d8",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPROVED",
+        "detail": "Risk 25 · Highest field +25 · valid until +27600s",
+        "key": "1c8e7916-3365-405e-8ae2-39d2522de2d8",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "UNKNOWN",
+        "detail": "Write 1 · Timeout before · policy 1 → 1",
+        "key": "1c8e7916-3365-405e-8ae2-39d2522de2d8",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "Result uncertain",
+        "detail": "No receipt",
+        "key": "1c8e7916-3365-405e-8ae2-39d2522de2d8",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "Recovery scheduled",
+        "detail": "Next check +3s",
+        "key": "1c8e7916-3365-405e-8ae2-39d2522de2d8",
+        "revision": 1
+      },
+      {
+        "at": 3,
+        "title": "UNKNOWN",
+        "detail": "Write 2 · Normal · policy 1 → 1",
+        "key": "1c8e7916-3365-405e-8ae2-39d2522de2d8",
+        "revision": 1
+      },
+      {
+        "at": 3,
+        "title": "APPLIED",
+        "detail": "CRM confirmed APPLIED",
+        "key": "1c8e7916-3365-405e-8ae2-39d2522de2d8",
+        "revision": 1
+      }
+    ]
+  },
+  {
+    "scenario": "Edited proposal",
+    "mode": "Hybrid",
+    "status": "DRAFT",
+    "customer": {
+      "language": "English",
+      "preferences": "Email",
+      "name": "Nora Hassan",
+      "shipping": "Cairo",
+      "phone": "010-0000",
+      "email": "nora@example.test",
+      "billing": "Cairo",
+      "login": "n@example.test",
+      "recovery": "010-0001",
+      "bank": "DEMO-42",
+      "identity": "ID-137"
+    },
+    "attempts": 0,
+    "writes": [],
+    "events": [
+      {
+        "at": 0,
+        "title": "Proposal saved",
+        "detail": "v1 · {\"shipping\":\"Alexandria\"}",
+        "key": "4de58d79-8865-4119-bc33-e62d9bf976ba",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPROVED",
+        "detail": "Risk 25 · Highest field +25 · valid until +27600s",
+        "key": "4de58d79-8865-4119-bc33-e62d9bf976ba",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "SUPERSEDED",
+        "detail": "Replaced by v2",
+        "key": "4de58d79-8865-4119-bc33-e62d9bf976ba",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "Proposal saved",
+        "detail": "v2 · {\"shipping\":\"Aswan\"}",
+        "key": "57446be3-c04a-4eae-b63a-dd9ff870cef7",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "Execution deferred",
+        "detail": "No eligible approval",
+        "key": "57446be3-c04a-4eae-b63a-dd9ff870cef7",
+        "revision": 1
+      }
+    ]
+  },
+  {
+    "scenario": "Concurrent change",
+    "mode": "Hybrid",
+    "status": "REVIEW",
+    "customer": {
+      "language": "English",
+      "preferences": "Email",
+      "name": "Nora Hassan",
+      "shipping": "External edit",
+      "phone": "010-0000",
+      "email": "nora@example.test",
+      "billing": "Cairo",
+      "login": "n@example.test",
+      "recovery": "010-0001",
+      "bank": "DEMO-42",
+      "identity": "ID-137"
+    },
+    "attempts": 1,
+    "writes": [
+      {
+        "key": "staff",
+        "hash": "",
+        "patch": {
+          "shipping": "External edit"
+        },
+        "at": 0,
+        "version": 2
+      }
+    ],
+    "events": [
+      {
+        "at": 0,
+        "title": "Proposal saved",
+        "detail": "v1 · {\"shipping\":\"Alexandria\"}",
+        "key": "7d908272-a8ad-4787-b48b-55be0dc088ee",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPROVED",
+        "detail": "Risk 25 · Highest field +25 · valid until +27600s",
+        "key": "7d908272-a8ad-4787-b48b-55be0dc088ee",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "UNKNOWN",
+        "detail": "Write 1 · Concurrent edit · policy 1 → 1",
+        "key": "7d908272-a8ad-4787-b48b-55be0dc088ee",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "REVIEW",
+        "detail": "Conditional write refused",
+        "key": "7d908272-a8ad-4787-b48b-55be0dc088ee",
+        "revision": 1
+      }
+    ]
+  },
+  {
+    "scenario": "Expired approval",
+    "mode": "Hybrid",
+    "status": "EXPIRED",
+    "customer": {
+      "language": "English",
+      "preferences": "Email",
+      "name": "Nora Hassan",
+      "shipping": "Cairo",
+      "phone": "010-0000",
+      "email": "nora@example.test",
+      "billing": "Cairo",
+      "login": "n@example.test",
+      "recovery": "010-0001",
+      "bank": "DEMO-42",
+      "identity": "ID-137"
+    },
+    "attempts": 0,
+    "writes": [],
+    "events": [
+      {
+        "at": 0,
+        "title": "Proposal saved",
+        "detail": "v1 · {\"shipping\":\"Alexandria\"}",
+        "key": "456caa5e-d8b1-491e-b3a0-50a572903fa9",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPROVED",
+        "detail": "Risk 25 · Highest field +25 · valid until +27600s",
+        "key": "456caa5e-d8b1-491e-b3a0-50a572903fa9",
+        "revision": 1
+      },
+      {
+        "at": 86401,
+        "title": "EXPIRED",
+        "detail": "Approval elapsed before first write",
+        "key": "456caa5e-d8b1-491e-b3a0-50a572903fa9",
+        "revision": 1
+      }
+    ]
+  },
+  {
+    "scenario": "Risk escalation",
+    "mode": "Hybrid",
+    "status": "REVIEW",
+    "customer": {
+      "language": "English",
+      "preferences": "Email",
+      "name": "Nora Hassan",
+      "shipping": "Cairo",
+      "phone": "010-0000",
+      "email": "nora@example.test",
+      "billing": "Cairo",
+      "login": "n@example.test",
+      "recovery": "010-0001",
+      "bank": "DEMO-42",
+      "identity": "ID-137"
+    },
+    "attempts": 0,
+    "writes": [],
+    "events": [
+      {
+        "at": 0,
+        "title": "Proposal saved",
+        "detail": "v1 · {\"shipping\":\"Alexandria\"}",
+        "key": "9e19ee30-7863-465c-81f3-e8d02d7f2a7c",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPROVED",
+        "detail": "Risk 25 · Highest field +25 · valid until +27600s",
+        "key": "9e19ee30-7863-465c-81f3-e8d02d7f2a7c",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "REVIEW",
+        "detail": "Policy or material change · v1 → v1",
+        "key": "9e19ee30-7863-465c-81f3-e8d02d7f2a7c",
+        "revision": 1
+      }
+    ]
+  },
+  {
+    "scenario": "Delayed reply",
+    "mode": "Hybrid",
+    "status": "APPLIED",
+    "customer": {
+      "language": "English",
+      "preferences": "Email",
+      "name": "Nora Hassan",
+      "shipping": "Alexandria",
+      "phone": "010-0000",
+      "email": "nora@example.test",
+      "billing": "Cairo",
+      "login": "n@example.test",
+      "recovery": "010-0001",
+      "bank": "DEMO-42",
+      "identity": "ID-137"
+    },
+    "attempts": 2,
+    "writes": [
+      {
+        "key": "a2958898-8a59-467d-b11c-c8c49a754a50",
+        "hash": "eb8cce387bbd8b87817b47645db0fda2dc88574e3b86260559bed75d022b6514",
+        "patch": {
+          "shipping": "Alexandria"
+        },
+        "at": 0,
+        "version": 2
+      }
+    ],
+    "events": [
+      {
+        "at": 0,
+        "title": "Proposal saved",
+        "detail": "v1 · {\"shipping\":\"Alexandria\"}",
+        "key": "a2958898-8a59-467d-b11c-c8c49a754a50",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPROVED",
+        "detail": "Risk 25 · Highest field +25 · valid until +27600s",
+        "key": "a2958898-8a59-467d-b11c-c8c49a754a50",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "UNKNOWN",
+        "detail": "Write 1 · Delayed response · policy 1 → 1",
+        "key": "a2958898-8a59-467d-b11c-c8c49a754a50",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "Result uncertain",
+        "detail": "No receipt",
+        "key": "a2958898-8a59-467d-b11c-c8c49a754a50",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "Recovery scheduled",
+        "detail": "Next check +3s",
+        "key": "a2958898-8a59-467d-b11c-c8c49a754a50",
+        "revision": 1
+      },
+      {
+        "at": 3,
+        "title": "UNKNOWN",
+        "detail": "Write 2 · Normal · policy 1 → 1",
+        "key": "a2958898-8a59-467d-b11c-c8c49a754a50",
+        "revision": 1
+      },
+      {
+        "at": 3,
+        "title": "APPLIED",
+        "detail": "CRM confirmed APPLIED",
+        "key": "a2958898-8a59-467d-b11c-c8c49a754a50",
+        "revision": 1
+      },
+      {
+        "at": 20,
+        "title": "Duplicate receipt ignored",
+        "detail": "APPLIED",
+        "key": "a2958898-8a59-467d-b11c-c8c49a754a50",
+        "revision": 1
+      }
+    ]
+  },
+  {
+    "scenario": "CRM unavailable",
+    "mode": "Hybrid",
+    "status": "UNKNOWN",
+    "customer": {
+      "language": "English",
+      "preferences": "Email",
+      "name": "Nora Hassan",
+      "shipping": "Cairo",
+      "phone": "010-0000",
+      "email": "nora@example.test",
+      "billing": "Cairo",
+      "login": "n@example.test",
+      "recovery": "010-0001",
+      "bank": "DEMO-42",
+      "identity": "ID-137"
+    },
+    "attempts": 4,
+    "writes": [],
+    "events": [
+      {
+        "at": 0,
+        "title": "Proposal saved",
+        "detail": "v1 · {\"shipping\":\"Alexandria\"}",
+        "key": "cbf2e8c7-5080-41e8-8c5e-a78cdee9383d",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPROVED",
+        "detail": "Risk 25 · Highest field +25 · valid until +27600s",
+        "key": "cbf2e8c7-5080-41e8-8c5e-a78cdee9383d",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "UNKNOWN",
+        "detail": "Write 1 · Normal · policy 1 → 1",
+        "key": "cbf2e8c7-5080-41e8-8c5e-a78cdee9383d",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "Result uncertain",
+        "detail": "No receipt",
+        "key": "cbf2e8c7-5080-41e8-8c5e-a78cdee9383d",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "Recovery scheduled",
+        "detail": "Next check +6s",
+        "key": "cbf2e8c7-5080-41e8-8c5e-a78cdee9383d",
+        "revision": 1
+      },
+      {
+        "at": 6,
+        "title": "UNKNOWN",
+        "detail": "Write 2 · Normal · policy 1 → 1",
+        "key": "cbf2e8c7-5080-41e8-8c5e-a78cdee9383d",
+        "revision": 1
+      },
+      {
+        "at": 6,
+        "title": "Result uncertain",
+        "detail": "No receipt",
+        "key": "cbf2e8c7-5080-41e8-8c5e-a78cdee9383d",
+        "revision": 1
+      },
+      {
+        "at": 6,
+        "title": "Recovery scheduled",
+        "detail": "Next check +18s",
+        "key": "cbf2e8c7-5080-41e8-8c5e-a78cdee9383d",
+        "revision": 1
+      },
+      {
+        "at": 18,
+        "title": "UNKNOWN",
+        "detail": "Write 3 · Normal · policy 1 → 1",
+        "key": "cbf2e8c7-5080-41e8-8c5e-a78cdee9383d",
+        "revision": 1
+      },
+      {
+        "at": 18,
+        "title": "Result uncertain",
+        "detail": "No receipt",
+        "key": "cbf2e8c7-5080-41e8-8c5e-a78cdee9383d",
+        "revision": 1
+      },
+      {
+        "at": 18,
+        "title": "Recovery scheduled",
+        "detail": "Next check +42s",
+        "key": "cbf2e8c7-5080-41e8-8c5e-a78cdee9383d",
+        "revision": 1
+      },
+      {
+        "at": 42,
+        "title": "UNKNOWN",
+        "detail": "Write 4 · Normal · policy 1 → 1",
+        "key": "cbf2e8c7-5080-41e8-8c5e-a78cdee9383d",
+        "revision": 1
+      },
+      {
+        "at": 42,
+        "title": "Result uncertain",
+        "detail": "No receipt",
+        "key": "cbf2e8c7-5080-41e8-8c5e-a78cdee9383d",
+        "revision": 1
+      },
+      {
+        "at": 42,
+        "title": "Recovery scheduled",
+        "detail": "Next check +90s",
+        "key": "cbf2e8c7-5080-41e8-8c5e-a78cdee9383d",
+        "revision": 1
+      },
+      {
+        "at": 90,
+        "title": "Status lookup",
+        "detail": "UNKNOWN",
+        "key": "cbf2e8c7-5080-41e8-8c5e-a78cdee9383d",
+        "revision": 1
+      },
+      {
+        "at": 90,
+        "title": "Recovery scheduled",
+        "detail": "Next check +186s",
+        "key": "cbf2e8c7-5080-41e8-8c5e-a78cdee9383d",
+        "revision": 1
+      }
+    ]
+  },
+  {
+    "scenario": "Out of order",
+    "mode": "Hybrid",
+    "status": "APPLIED",
+    "customer": {
+      "language": "English",
+      "preferences": "Email",
+      "name": "Nora Hassan",
+      "shipping": "Alexandria",
+      "phone": "010-0000",
+      "email": "nora@example.test",
+      "billing": "Cairo",
+      "login": "n@example.test",
+      "recovery": "010-0001",
+      "bank": "DEMO-42",
+      "identity": "ID-137"
+    },
+    "attempts": 1,
+    "writes": [
+      {
+        "key": "116770ef-6a99-4c01-ac32-510bdebfcade",
+        "hash": "eb8cce387bbd8b87817b47645db0fda2dc88574e3b86260559bed75d022b6514",
+        "patch": {
+          "shipping": "Alexandria"
+        },
+        "at": 0,
+        "version": 2
+      }
+    ],
+    "events": [
+      {
+        "at": 0,
+        "title": "Approval ignored",
+        "detail": "Not the active eligible revision",
+        "key": "",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "Proposal saved",
+        "detail": "v1 · {\"shipping\":\"Alexandria\"}",
+        "key": "116770ef-6a99-4c01-ac32-510bdebfcade",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPROVED",
+        "detail": "Risk 25 · Highest field +25 · valid until +27600s",
+        "key": "116770ef-6a99-4c01-ac32-510bdebfcade",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "UNKNOWN",
+        "detail": "Write 1 · Normal · policy 1 → 1",
+        "key": "116770ef-6a99-4c01-ac32-510bdebfcade",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPLIED",
+        "detail": "CRM confirmed APPLIED",
+        "key": "116770ef-6a99-4c01-ac32-510bdebfcade",
+        "revision": 1
+      }
+    ]
+  },
+  {
+    "scenario": "Key conflict",
+    "mode": "Hybrid",
+    "status": "CONFLICT",
+    "customer": {
+      "language": "English",
+      "preferences": "Email",
+      "name": "Nora Hassan",
+      "shipping": "Alexandria",
+      "phone": "010-0000",
+      "email": "nora@example.test",
+      "billing": "Cairo",
+      "login": "n@example.test",
+      "recovery": "010-0001",
+      "bank": "DEMO-42",
+      "identity": "ID-137"
+    },
+    "attempts": 2,
+    "writes": [
+      {
+        "key": "08be6dbd-1aa7-4057-9da4-51ffa7b16d54",
+        "hash": "eb8cce387bbd8b87817b47645db0fda2dc88574e3b86260559bed75d022b6514",
+        "patch": {
+          "shipping": "Alexandria"
+        },
+        "at": 0,
+        "version": 2
+      }
+    ],
+    "events": [
+      {
+        "at": 0,
+        "title": "Proposal saved",
+        "detail": "v1 · {\"shipping\":\"Alexandria\"}",
+        "key": "08be6dbd-1aa7-4057-9da4-51ffa7b16d54",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPROVED",
+        "detail": "Risk 25 · Highest field +25 · valid until +27600s",
+        "key": "08be6dbd-1aa7-4057-9da4-51ffa7b16d54",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "UNKNOWN",
+        "detail": "Write 1 · Normal · policy 1 → 1",
+        "key": "08be6dbd-1aa7-4057-9da4-51ffa7b16d54",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPLIED",
+        "detail": "CRM confirmed APPLIED",
+        "key": "08be6dbd-1aa7-4057-9da4-51ffa7b16d54",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "CONFLICT",
+        "detail": "Same key, changed payload",
+        "key": "08be6dbd-1aa7-4057-9da4-51ffa7b16d54",
+        "revision": 1
+      }
+    ]
+  },
+  {
+    "scenario": "Pending operation",
+    "mode": "Hybrid",
+    "status": "UNKNOWN",
+    "customer": {
+      "language": "English",
+      "preferences": "Email",
+      "name": "Nora Hassan",
+      "shipping": "Cairo",
+      "phone": "010-0000",
+      "email": "nora@example.test",
+      "billing": "Cairo",
+      "login": "n@example.test",
+      "recovery": "010-0001",
+      "bank": "DEMO-42",
+      "identity": "ID-137"
+    },
+    "attempts": 1,
+    "writes": [],
+    "events": [
+      {
+        "at": 0,
+        "title": "Proposal saved",
+        "detail": "v1 · {\"shipping\":\"Alexandria\"}",
+        "key": "169fea2f-4493-4eb8-afab-bcfe3c715d94",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPROVED",
+        "detail": "Risk 25 · Highest field +25 · valid until +27600s",
+        "key": "169fea2f-4493-4eb8-afab-bcfe3c715d94",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "UNKNOWN",
+        "detail": "Write 1 · Processing · policy 1 → 1",
+        "key": "169fea2f-4493-4eb8-afab-bcfe3c715d94",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "Result uncertain",
+        "detail": "Processing",
+        "key": "169fea2f-4493-4eb8-afab-bcfe3c715d94",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "Review + monitoring",
+        "detail": "Next check +3s",
+        "key": "169fea2f-4493-4eb8-afab-bcfe3c715d94",
+        "revision": 1
+      },
+      {
+        "at": 3,
+        "title": "Status lookup",
+        "detail": "PROCESSING",
+        "key": "169fea2f-4493-4eb8-afab-bcfe3c715d94",
+        "revision": 1
+      },
+      {
+        "at": 3,
+        "title": "Review + monitoring",
+        "detail": "Next check +9s",
+        "key": "169fea2f-4493-4eb8-afab-bcfe3c715d94",
+        "revision": 1
+      },
+      {
+        "at": 9,
+        "title": "Status lookup",
+        "detail": "PROCESSING",
+        "key": "169fea2f-4493-4eb8-afab-bcfe3c715d94",
+        "revision": 1
+      },
+      {
+        "at": 9,
+        "title": "Review + monitoring",
+        "detail": "Next check +21s",
+        "key": "169fea2f-4493-4eb8-afab-bcfe3c715d94",
+        "revision": 1
+      },
+      {
+        "at": 21,
+        "title": "Status lookup",
+        "detail": "PROCESSING",
+        "key": "169fea2f-4493-4eb8-afab-bcfe3c715d94",
+        "revision": 1
+      },
+      {
+        "at": 21,
+        "title": "Review + monitoring",
+        "detail": "Next check +45s",
+        "key": "169fea2f-4493-4eb8-afab-bcfe3c715d94",
+        "revision": 1
+      },
+      {
+        "at": 45,
+        "title": "Status lookup",
+        "detail": "PROCESSING",
+        "key": "169fea2f-4493-4eb8-afab-bcfe3c715d94",
+        "revision": 1
+      },
+      {
+        "at": 45,
+        "title": "Review + monitoring",
+        "detail": "Next check +93s",
+        "key": "169fea2f-4493-4eb8-afab-bcfe3c715d94",
+        "revision": 1
+      },
+      {
+        "at": 93,
+        "title": "Status lookup",
+        "detail": "PROCESSING",
+        "key": "169fea2f-4493-4eb8-afab-bcfe3c715d94",
+        "revision": 1
+      },
+      {
+        "at": 93,
+        "title": "Manual review",
+        "detail": "No further automatic calls",
+        "key": "169fea2f-4493-4eb8-afab-bcfe3c715d94",
+        "revision": 1
+      }
+    ]
+  },
+  {
+    "scenario": "Late conflict",
+    "mode": "Hybrid",
+    "status": "CONFLICT",
+    "customer": {
+      "language": "English",
+      "preferences": "Email",
+      "name": "Nora Hassan",
+      "shipping": "Alexandria",
+      "phone": "010-0000",
+      "email": "nora@example.test",
+      "billing": "Cairo",
+      "login": "n@example.test",
+      "recovery": "010-0001",
+      "bank": "DEMO-42",
+      "identity": "ID-137"
+    },
+    "attempts": 1,
+    "writes": [
+      {
+        "key": "fa0a5754-d4a8-4d61-9a28-8a25249d4cb6",
+        "hash": "eb8cce387bbd8b87817b47645db0fda2dc88574e3b86260559bed75d022b6514",
+        "patch": {
+          "shipping": "Alexandria"
+        },
+        "at": 0,
+        "version": 2
+      }
+    ],
+    "events": [
+      {
+        "at": 0,
+        "title": "Proposal saved",
+        "detail": "v1 · {\"shipping\":\"Alexandria\"}",
+        "key": "fa0a5754-d4a8-4d61-9a28-8a25249d4cb6",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPROVED",
+        "detail": "Risk 25 · Highest field +25 · valid until +27600s",
+        "key": "fa0a5754-d4a8-4d61-9a28-8a25249d4cb6",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "UNKNOWN",
+        "detail": "Write 1 · Delayed response · policy 1 → 1",
+        "key": "fa0a5754-d4a8-4d61-9a28-8a25249d4cb6",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "Result uncertain",
+        "detail": "No receipt",
+        "key": "fa0a5754-d4a8-4d61-9a28-8a25249d4cb6",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "Recovery scheduled",
+        "detail": "Next check +3s",
+        "key": "fa0a5754-d4a8-4d61-9a28-8a25249d4cb6",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "Reviewer recorded",
+        "detail": "NOT_APPLIED · awaiting evidence",
+        "key": "fa0a5754-d4a8-4d61-9a28-8a25249d4cb6",
+        "revision": 1
+      },
+      {
+        "at": 3,
+        "title": "Status lookup",
+        "detail": "APPLIED",
+        "key": "fa0a5754-d4a8-4d61-9a28-8a25249d4cb6",
+        "revision": 1
+      },
+      {
+        "at": 3,
+        "title": "CONFLICT",
+        "detail": "CRM confirmed APPLIED · reviewer NOT_APPLIED",
+        "key": "fa0a5754-d4a8-4d61-9a28-8a25249d4cb6",
+        "revision": 1
+      },
+      {
+        "at": 20,
+        "title": "CONFLICT",
+        "detail": "CRM confirmed APPLIED · reviewer NOT_APPLIED",
+        "key": "fa0a5754-d4a8-4d61-9a28-8a25249d4cb6",
+        "revision": 1
+      }
+    ]
+  },
+  {
+    "scenario": "Grace expiry",
+    "mode": "Hybrid",
+    "status": "UNKNOWN",
+    "customer": {
+      "language": "English",
+      "preferences": "Email",
+      "name": "Nora Hassan",
+      "shipping": "Cairo",
+      "phone": "010-0000",
+      "email": "nora@example.test",
+      "billing": "Cairo",
+      "login": "n@example.test",
+      "recovery": "010-0001",
+      "bank": "DEMO-42",
+      "identity": "ID-137"
+    },
+    "attempts": 4,
+    "writes": [],
+    "events": [
+      {
+        "at": 0,
+        "title": "Proposal saved",
+        "detail": "v1 · {\"shipping\":\"Alexandria\"}",
+        "key": "6cb9cbea-ce0c-4ee9-9101-2b1a23bab86e",
+        "revision": 1
+      },
+      {
+        "at": 0,
+        "title": "APPROVED",
+        "detail": "Risk 25 · Highest field +25 · valid until +27600s",
+        "key": "6cb9cbea-ce0c-4ee9-9101-2b1a23bab86e",
+        "revision": 1
+      },
+      {
+        "at": 27599,
+        "title": "UNKNOWN",
+        "detail": "Write 1 · Normal · policy 1 → 1",
+        "key": "6cb9cbea-ce0c-4ee9-9101-2b1a23bab86e",
+        "revision": 1
+      },
+      {
+        "at": 27599,
+        "title": "Result uncertain",
+        "detail": "No receipt",
+        "key": "6cb9cbea-ce0c-4ee9-9101-2b1a23bab86e",
+        "revision": 1
+      },
+      {
+        "at": 27599,
+        "title": "Recovery scheduled",
+        "detail": "Next check +27605s",
+        "key": "6cb9cbea-ce0c-4ee9-9101-2b1a23bab86e",
+        "revision": 1
+      },
+      {
+        "at": 27605,
+        "title": "UNKNOWN",
+        "detail": "Write 2 · Normal · policy 1 → 1",
+        "key": "6cb9cbea-ce0c-4ee9-9101-2b1a23bab86e",
+        "revision": 1
+      },
+      {
+        "at": 27605,
+        "title": "Result uncertain",
+        "detail": "No receipt",
+        "key": "6cb9cbea-ce0c-4ee9-9101-2b1a23bab86e",
+        "revision": 1
+      },
+      {
+        "at": 27605,
+        "title": "Recovery scheduled",
+        "detail": "Next check +27617s",
+        "key": "6cb9cbea-ce0c-4ee9-9101-2b1a23bab86e",
+        "revision": 1
+      },
+      {
+        "at": 27617,
+        "title": "UNKNOWN",
+        "detail": "Write 3 · Normal · policy 1 → 1",
+        "key": "6cb9cbea-ce0c-4ee9-9101-2b1a23bab86e",
+        "revision": 1
+      },
+      {
+        "at": 27617,
+        "title": "Result uncertain",
+        "detail": "No receipt",
+        "key": "6cb9cbea-ce0c-4ee9-9101-2b1a23bab86e",
+        "revision": 1
+      },
+      {
+        "at": 27617,
+        "title": "Recovery scheduled",
+        "detail": "Next check +27641s",
+        "key": "6cb9cbea-ce0c-4ee9-9101-2b1a23bab86e",
+        "revision": 1
+      },
+      {
+        "at": 27641,
+        "title": "UNKNOWN",
+        "detail": "Write 4 · Normal · policy 1 → 1",
+        "key": "6cb9cbea-ce0c-4ee9-9101-2b1a23bab86e",
+        "revision": 1
+      },
+      {
+        "at": 27641,
+        "title": "Result uncertain",
+        "detail": "No receipt",
+        "key": "6cb9cbea-ce0c-4ee9-9101-2b1a23bab86e",
+        "revision": 1
+      },
+      {
+        "at": 27641,
+        "title": "Recovery scheduled",
+        "detail": "Next check +27689s",
+        "key": "6cb9cbea-ce0c-4ee9-9101-2b1a23bab86e",
+        "revision": 1
+      },
+      {
+        "at": 27689,
+        "title": "Status lookup",
+        "detail": "UNKNOWN",
+        "key": "6cb9cbea-ce0c-4ee9-9101-2b1a23bab86e",
+        "revision": 1
+      },
+      {
+        "at": 27689,
+        "title": "Recovery scheduled",
+        "detail": "Next check +27785s",
+        "key": "6cb9cbea-ce0c-4ee9-9101-2b1a23bab86e",
+        "revision": 1
+      },
+      {
+        "at": 27785,
+        "title": "Status lookup",
+        "detail": "UNKNOWN",
+        "key": "6cb9cbea-ce0c-4ee9-9101-2b1a23bab86e",
+        "revision": 1
+      },
+      {
+        "at": 27785,
+        "title": "Recovery scheduled",
+        "detail": "Next check +27806s",
+        "key": "6cb9cbea-ce0c-4ee9-9101-2b1a23bab86e",
+        "revision": 1
+      },
+      {
+        "at": 27806,
+        "title": "Status lookup",
+        "detail": "UNKNOWN",
+        "key": "6cb9cbea-ce0c-4ee9-9101-2b1a23bab86e",
+        "revision": 1
+      },
+      {
+        "at": 27806,
+        "title": "Review + monitoring",
+        "detail": "Next check +27926s",
+        "key": "6cb9cbea-ce0c-4ee9-9101-2b1a23bab86e",
+        "revision": 1
+      },
+      {
+        "at": 27926,
+        "title": "Status lookup",
+        "detail": "UNKNOWN",
+        "key": "6cb9cbea-ce0c-4ee9-9101-2b1a23bab86e",
+        "revision": 1
+      },
+      {
+        "at": 27926,
+        "title": "Review + monitoring",
+        "detail": "Next check +28046s",
+        "key": "6cb9cbea-ce0c-4ee9-9101-2b1a23bab86e",
+        "revision": 1
+      },
+      {
+        "at": 28046,
+        "title": "Status lookup",
+        "detail": "UNKNOWN",
+        "key": "6cb9cbea-ce0c-4ee9-9101-2b1a23bab86e",
+        "revision": 1
+      },
+      {
+        "at": 28046,
+        "title": "Manual review",
+        "detail": "No further automatic calls",
+        "key": "6cb9cbea-ce0c-4ee9-9101-2b1a23bab86e",
+        "revision": 1
+      }
+    ]
+  }
+]
