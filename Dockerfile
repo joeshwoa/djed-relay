@@ -8,4 +8,4 @@ RUN npm test && npm run build && mkdir -p .data && chown -R node:node .data .nex
 USER node
 ENV NODE_ENV=production
 EXPOSE 3000
-CMD ["./node_modules/.bin/concurrently","-k","node crm.ts","next start -H 0.0.0.0"]
+CMD ["bash","-c","node crm.ts & node node_modules/next/dist/bin/next start -H 0.0.0.0 & wait -n"]
