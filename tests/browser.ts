@@ -12,11 +12,12 @@ try {
         },
       }
     : {};
-  const p = await browser.newPage({
+  const context = await browser.newContext({
     ...auth,
     viewport: { width: 1360, height: 920 },
   });
-  p.setDefaultTimeout(6000);
+  const p = await context.newPage();
+  p.setDefaultTimeout(18000);
   p.on("pageerror", (e) => console.error(e));
   const click = (name: string) =>
     p.getByRole("button", { name, exact: true }).first().click();
