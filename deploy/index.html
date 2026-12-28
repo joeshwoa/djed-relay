@@ -65,7 +65,7 @@ if(u.origin!==location.origin||!/^#invite=[a-f0-9]{64}$/.test(u.hash))throw Erro
 input.value=''
 const r=await fetch('/session',{method:'POST',headers:{'X-Relay-Invite':u.hash.slice(8)},credentials:'same-origin'})
 if(!r.ok)throw Error()
-location.replace('/demo')
+const tour=u.searchParams.get('tour');location.replace(['team','recruiter'].includes(tour)?'/demo?tour='+tour:'/demo')
 }catch{msg.textContent='This invitation could not be verified. Check the full link or request a new one.'}}
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=async()=>{try{if((await fetch('/access',{cache:'no-store'})).ok){location.assign('/demo');return}}catch{} msg.textContent='';show()})
 document.querySelector('form').onsubmit=e=>{e.preventDefault();enter(input.value.trim())}

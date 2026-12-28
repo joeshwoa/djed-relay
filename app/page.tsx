@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
+import { Reviewer } from "./reviewer";
 import {
   Activity,
   ArrowUpRight,
@@ -519,7 +520,7 @@ export default function Page() {
         <footer>
           <Layers size={20} />
           <div>
-            Local sandbox<small>Policy version {s.revision}</small>
+            Practice sandbox<small>Policy version {s.revision}</small>
           </div>
         </footer>
       </aside>
@@ -559,6 +560,7 @@ export default function Page() {
             )}
           </div>
           {msg && <p role="alert">{msg}</p>}
+          <Reviewer tab={tab} go={T} />
           {tab === 0 && (
             <>
               <section className="hero">

@@ -617,3 +617,63 @@ button:focus-visible {
     padding-right: 12px;
   }
 }
+.paths {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.review {
+  border-left: 4px solid #46805e;
+}
+.review p {
+  max-width: 70ch;
+  font-size: 16px;
+  margin: 12px 0;
+}
+.body,
+.pair > div,
+.stats > div,
+section {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1050px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 840px) {
+  button,
+  input,
+  select {
+    min-height: 44px;
+  }
+  input,
+  select {
+    font-size: 16px;
+  }
+  .line {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 480px) {
+  .paths button {
+    flex: 1 1 130px;
+    justify-content: center;
+    padding-inline: 8px;
+  }
+  .title {
+    flex-wrap: wrap;
+  }
+  .stats > div {
+    padding-inline: 8px;
+  }
+}
+@media (max-height: 540px) {
+  aside,
+  header,
+  .toolbar {
+    position: static;
+    height: auto;
+  }
+}

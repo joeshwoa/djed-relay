@@ -12,7 +12,10 @@ try {
     await page.waitForURL(origin + "/demo");
   } else await page.goto("http://127.0.0.1:3000");
   await page.locator("nav").waitFor();
-  const sizes = [320, 375, 390, 768, 850, 1024, 1360];
+  const sizes = [
+    320, 360, 375, 390, 480, 568, 750, 768, 840, 841, 850, 1024, 1360, 1920,
+    2560,
+  ];
   for (const tab of [
     "Simulation lab",
     "Approvals",
@@ -22,7 +25,7 @@ try {
   ]) {
     await page.getByRole("button", { name: tab, exact: true }).first().click();
     for (const width of sizes) {
-      await page.setViewportSize({ width, height: 850 });
+      await page.setViewportSize({ width, height: width === 568 ? 320 : 850 });
       const problems = await page.evaluate(() => {
         const bad: string[] = [];
         if (document.documentElement.scrollWidth > innerWidth)
@@ -45,7 +48,7 @@ try {
       assert.deepEqual(problems, [], tab + " " + width + " " + problems.join());
     }
   }
-  console.log("All five tabs passed at seven widths");
+  console.log("All five tabs passed at 15 widths");
 } finally {
   await browser.close();
 }
