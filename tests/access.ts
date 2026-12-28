@@ -42,6 +42,27 @@ try {
   console.log(
     "Public page, mobile width, invalid invitation and private routes passed.",
   );
+  if (process.env.RELAY_PASSWORD_FILE) {
+    const reviewer = await browser.newPage({
+      viewport: { width: 390, height: 844 },
+    });
+    await reviewer.goto(origin);
+    await reviewer.getByText("Open private demo", { exact: false }).click();
+    await reviewer.locator("#link").fill("123456789");
+    const rejected = reviewer.waitForResponse(
+      (r) => r.url() === origin + "/session",
+    );
+    await reviewer.locator("form button").click();
+    assert.equal((await rejected).status(), 403);
+    await reviewer
+      .locator("#link")
+      .fill(readFileSync(process.env.RELAY_PASSWORD_FILE, "utf8").trim());
+    await reviewer.locator("form button").click();
+    await reviewer.waitForURL(origin + "/demo", { timeout: 10000 });
+    await reviewer.getByText("Run scenario", { exact: true }).click();
+    await reviewer.locator(".stats").getByText("APPLIED").first().waitFor();
+    console.log("Password entry and run passed");
+  }
   const invited = await browser.newPage();
   invited.setDefaultTimeout(14000);
   invited.on("pageerror", (e) => console.error(e.message.slice(0, 120)));

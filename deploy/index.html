@@ -35,7 +35,7 @@ dialog{width:min(440px,94%);border:none;background:#fafbf7;color:inherit;padding
 <h1>Two attempts.<br><span>One update.</span></h1>
 <p class="intro">A customer changes their address. The update goes through, but the reply never arrives. How can a support assistant retry safely?</p>
 <div class="actions"><button data-open>Open private demo <span aria-hidden="true">↗</span></button><a class="under" href="#how">Follow the decision ↓</a></div>
-<small>Invitation required · Synthetic customer data</small></div>
+<small>Password or invitation required · Synthetic customer data</small></div>
 <div class="panel"><div class="panelhead"><h2>Lost response</h2><span class="chip">Example trace</span></div>
 <svg class="path" viewBox="-5 0 430 112" fill="none" role="img" aria-label="Two requests use the same key. The first reply is lost. The second returns a receipt.">
 <g stroke="#92bdab" stroke-width="1.6"><path d="M67 28H348m-8-6 8 6-8 6"/><path d="M348 45H230" stroke-dasharray="4 5"/><path d="M67 79H348m-8-6 8 6-8 6"/><path d="M348 96H69m8-6-8 6 8 6" stroke="#c7f487"/></g>
@@ -53,20 +53,20 @@ dialog{width:min(440px,94%);border:none;background:#fafbf7;color:inherit;padding
 <article><span class="num">03 / RECOVER</span><h3>Reuse the same key</h3><p>In this example the service recognizes the retry and returns the receipt. Without that guarantee, Relay can pause for review.</p></article></div></section>
 <section id="review" class="bar"><div><h2>Try a different outcome</h2><p>Invited reviewers can change the failure, advance time and compare two policies side by side.</p></div><button data-open>Enter the lab <span aria-hidden="true">↗</span></button></section>
 </main><footer><a class="brand" href="/">Relay</a><small>Built by Joshua George · Interactive prototype</small></footer></div>
-<dialog id="access"><div class="bar"><h2>Reviewer access</h2><button class="close" aria-label="Close" onclick="access.close()">×</button></div><p>Open the private link you received, or paste it below. No account or password needed.</p><form id="invite"><label for="link">Invitation link</label><input type="password" autocomplete="off" id="link" required placeholder="Paste your private link"><button type="submit">Open demo →</button><p role="alert" id="error"></p></form></dialog>
+<dialog id="access"><div class="bar"><h2>Reviewer access</h2><button class="close" aria-label="Close" onclick="access.close()">×</button></div><p>Enter the demo password or paste your full invitation link.</p><form id="invite"><label for="link">Password or invitation link</label><input type="password" autocomplete="current-password" id="link" required placeholder="Demo password"><button type="submit">Open demo →</button><p role="alert" id="error"></p></form></dialog>
 <script>
 const modal=document.querySelector('dialog'),input=document.querySelector('#link'),msg=document.querySelector('#error')
 function show(){if(!modal.open)modal.showModal()}
 async function enter(value){
-show();msg.textContent='Checking invitation…'
+show();msg.textContent='Checking access…'
 try{
-const u=new URL(value)
-if(u.origin!==location.origin||!/^#invite=[a-f0-9]{64}$/.test(u.hash))throw Error()
+const link=value.startsWith('https://');const u=new URL(link?value:location.origin)
+if(link?(u.origin!==location.origin||!/^#invite=[a-f0-9]{64}$/.test(u.hash)):!/^([a-zA-Z0-9]{8,32})$/.test(value))throw Error()
 input.value=''
-const r=await fetch('/session',{method:'POST',headers:{'X-Relay-Invite':u.hash.slice(8)},credentials:'same-origin'})
+const r=await fetch('/session',{method:'POST',headers:{'X-Relay-Invite':link?u.hash.slice(8):value},credentials:'same-origin'})
 if(!r.ok)throw Error()
 const tour=u.searchParams.get('tour');location.replace(['team','recruiter'].includes(tour)?'/demo?tour='+tour:'/demo')
-}catch{msg.textContent='This invitation could not be verified. Check the full link or request a new one.'}}
+}catch{msg.textContent='We could not verify access. Check the password or invitation link.'}}
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=async()=>{try{if((await fetch('/access',{cache:'no-store'})).ok){location.assign('/demo');return}}catch{} msg.textContent='';show()})
 document.querySelector('form').onsubmit=e=>{e.preventDefault();enter(input.value.trim())}
 if(location.hash.startsWith('#invite=')){let u=location.href;history.replaceState(null,'','/');enter(u)}

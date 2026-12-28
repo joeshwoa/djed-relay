@@ -1,7 +1,8 @@
-# Render both placeholders with independent 32-byte hex values outside Git.
+# Render outside Git with independent invitation and session secrets and a 12-hex demo password.
 map $http_x_relay_invite $relay_valid {
   default 0;
   "~^__INVITE__$" 1;
+  "~^__PASSWORD__$" 1;
 }
 map $cookie_relay_session $relay_allowed {
   default 0;
