@@ -13,8 +13,8 @@ try {
   } else await page.goto("http://127.0.0.1:3000");
   await page.locator("nav").waitFor();
   const sizes = [
-    320, 360, 375, 390, 480, 568, 750, 768, 840, 841, 850, 1024, 1360, 1920,
-    2560,
+    320, 344, 360, 375, 390, 412, 430, 480, 568, 750, 768, 840, 841, 850, 900,
+    1000, 1001, 1024, 1360, 1920, 2560,
   ];
   for (const tab of [
     "Simulation lab",
@@ -48,7 +48,7 @@ try {
       assert.deepEqual(problems, [], tab + " " + width + " " + problems.join());
     }
   }
-  console.log("All five tabs passed at 15 widths");
+  console.log("All five tabs passed at 21 widths");
 } finally {
   await browser.close();
 }

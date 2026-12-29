@@ -3,6 +3,17 @@ import { useEffect, useState, useRef } from "react";
 import { Reviewer } from "./reviewer";
 import {
   Activity,
+  House,
+  LogOut,
+  FilePenLine,
+  Save,
+  UserRoundPen,
+  X,
+  Undo2,
+  Database,
+  Repeat2,
+  SearchCheck,
+  CircleCheck,
   ArrowUpRight,
   ArrowUp,
   Check,
@@ -120,9 +131,19 @@ function Stats({ s }: { s: State }) {
           s.record.writes.filter((w) => !w.key.startsWith("staff")).length,
         ],
         ["Status checks", s.actions.reduce((n, x) => n + x.checks, 0)],
-      ].map(([k, v]) => (
+      ].map(([k, v], index) => (
         <div key={k}>
-          <small>{k}</small>
+          <small>
+            {
+              [
+                <CircleCheck size={15} />,
+                <Repeat2 size={15} />,
+                <Database size={15} />,
+                <SearchCheck size={15} />,
+              ][index]
+            }
+            {k}
+          </small>
           <b className={k === "Outcome" ? "status" : ""}>{v}</b>
         </div>
       ))}
@@ -506,9 +527,15 @@ export default function Page() {
           </div>
           {hosted && (
             <div className="exit-actions">
-              <a href="/">← Home</a>
+              <a href="/">
+                <House size={15} />
+                Home
+              </a>
               <form method="post" action="/logout">
-                <button type="submit">Sign out</button>
+                <button type="submit">
+                  <LogOut size={15} />
+                  Sign out
+                </button>
               </form>
             </div>
           )}
@@ -639,7 +666,10 @@ export default function Page() {
               <div>
                 <section>
                   <div className="row">
-                    <h2>Proposed changes</h2>
+                    <h2 className="with-icon">
+                      <FilePenLine size={19} />
+                      Proposed changes
+                    </h2>
                     <span className="tag">C-137</span>
                   </div>
                   <p>
@@ -647,7 +677,7 @@ export default function Page() {
                     {evaluate(patch, s.flags, s.policy).score}/100.
                   </p>
                   {(Object.keys(patch) as Field[]).map((k) => (
-                    <div className="line" key={k}>
+                    <div className="line edit-field" key={k}>
                       <div>
                         <b>{k}</b>
                         <small>{s.record.data[k]}</small>
@@ -665,7 +695,7 @@ export default function Page() {
                           D(d);
                         }}
                       >
-                        ×
+                        <X size={16} />
                       </button>
                     </div>
                   ))}
@@ -684,6 +714,7 @@ export default function Page() {
                         D({ ...patch, [field]: patch[field] ?? seed[field] })
                       }
                     >
+                      <Plus size={16} />
                       Add field
                     </button>
                   </div>
@@ -698,9 +729,11 @@ export default function Page() {
                       className="primary"
                       onClick={() => send("draft", { patch, note })}
                     >
+                      <Save size={16} />
                       Save draft
                     </button>
                     <button onClick={() => send("external", { patch })}>
+                      <UserRoundPen size={16} />
                       Simulate staff edit
                     </button>
                   </div>
@@ -748,6 +781,7 @@ export default function Page() {
                         Approve
                       </button>
                       <button onClick={() => send("reject")}>
+                        <Undo2 size={16} />
                         Reject / revoke
                       </button>
                     </div>
@@ -871,6 +905,7 @@ export default function Page() {
                     disabled={left === right || busy}
                     onClick={() => send("compare", { name, left, right })}
                   >
+                    <GitCompareArrows size={16} />
                     Compare
                   </button>
                 </div>

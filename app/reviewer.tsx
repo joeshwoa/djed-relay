@@ -1,3 +1,4 @@
+import { CirclePlay, Route, ArrowRight, EyeOff } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const hints = [
@@ -61,8 +62,14 @@ export function Reviewer({
   if (!mode || (mode === "recruiter" && tab !== 0))
     return tab === 0 ? (
       <div className="paths">
-        <button onClick={() => setMode("recruiter")}>Quick demo</button>
-        <button onClick={() => setMode("team")}>Team walkthrough</button>
+        <button onClick={() => setMode("recruiter")}>
+          <CirclePlay size={17} />
+          Quick demo
+        </button>
+        <button onClick={() => setMode("team")}>
+          <Route size={17} />
+          Team walkthrough
+        </button>
       </div>
     ) : null;
   return (
@@ -79,8 +86,8 @@ export function Reviewer({
           <h2>Did the address change twice?</h2>
           <p>
             The CRM saved a new address, but its reply never arrived. Relay
-            checks what happened before trying again. A blind retry sends the
-            change a second time.
+            retries with the same key, so the CRM returns the original receipt.
+            A blind retry uses a new key and records a second update.
           </p>
           <p role="status">
             {failed ? (
@@ -115,8 +122,12 @@ export function Reviewer({
             : tab === 4
               ? "Finish walkthrough"
               : "Next tool"}
+          <ArrowRight size={16} />
         </button>
-        <button onClick={() => setMode("")}>Hide guide</button>
+        <button onClick={() => setMode("")}>
+          <EyeOff size={16} />
+          Hide guide
+        </button>
       </div>
     </section>
   );

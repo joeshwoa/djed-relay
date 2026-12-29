@@ -2,6 +2,10 @@
 
 A local, single-reviewer sandbox for customer C-137. Relay separates permission to change a record from evidence that a previous change took effect. All records, staff actions, risk factors and times are synthetic. No API keys or AI service required.
 
+[Open the hosted demo](https://srv2177286.hstgr.cloud/) with your reviewer password, or run it locally without credentials. **Quick demo** compares two retry strategies. **Team walkthrough** introduces all five tools.
+
+![Relay simulation after a lost response](examples/preview.png)
+
 ## Run
 
 Use Node.js 24 LTS and npm. From the folder containing package.json:
@@ -88,8 +92,8 @@ An approval command requires the displayed revision number in version. The brows
 
 Run `node tests/matrix.ts` with the local app open to check 48 combinations of scenarios and CRM profiles, hard limits, duplicate writes and simultaneous requests. It uses a separate workspace. The browser test also attempts to approve an obsolete draft from another tab and expects a stale-view warning.
 
-## Public introduction and invitation-only demo
+## Public introduction and private demo
 
-The deployment uses a public static page at / and a private lab at /demo. The local Next development server still opens the lab directly. Nginx serves deploy/index.html outside Next, with deploy/relay.conf.template rendered on the server. Use independent random 32-byte hex values for the invitation and cookie. Keep the rendered configuration and invitations out of Git. The URL fragment is exchanged in a same-origin POST, then removed from the browser address. Nginx gates the app, assets and API. The shared access cookie is HttpOnly, Secure and SameSite=Strict. Browser lifetime is 24 hours. This is a reusable bearer invitation, not per-user authentication. Rotate both values and reload Nginx to invalidate links and sessions. The demo is for trusted reviewers and synthetic data only.
+The deployment uses a public static page at / and a private lab at /demo. The local Next development server still opens the lab directly. Nginx serves deploy/index.html outside Next, with deploy/relay.conf.template rendered on the server. Use independent random 32-byte hex values for the invitation and cookie. Replace __PASSWORD__ with a random 12-character hexadecimal password. Keep the rendered configuration and invitations out of Git. The URL fragment is exchanged in a same-origin POST, then removed from the browser address. Nginx gates the app, assets and API. The shared access cookie is HttpOnly, Secure and SameSite=Strict. Browser lifetime is 24 hours. This is a reusable bearer invitation, not per-user authentication. Rotate all three values and reload Nginx to invalidate links and sessions. The demo is for trusted reviewers and synthetic data only.
 
 For private deployment tests, set RELAY_INVITATION_FILE to the local path of the private URL text file. Run CHROME=1 node tests/access.ts for the public/private boundary and CHROME=1 npm run e2e for the reviewer journey. No credentials ship with this repository.
